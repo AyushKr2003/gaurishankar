@@ -1,17 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
 
 import { themeCssVariables } from "@/src/constants/theme";
 
-import { LiveTabs } from "./LiveTabs";
 import { LiveVideo } from "./LiveVideo";
 import { LIVE_DARSHAN_CONTENT } from "./live-darshan.constants";
 
 export function LiveDarshan() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
   return (
     <section
       className="relative overflow-hidden bg-[var(--color-warm-ivory)] py-14 sm:py-16 lg:py-20"
@@ -59,8 +55,7 @@ export function LiveDarshan() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
         >
-          <LiveVideo activeIndex={activeIndex} />
-          <LiveTabs activeIndex={activeIndex} onChange={setActiveIndex} />
+          <LiveVideo activeIndex={0} />
         </motion.div>
       </div>
     </section>

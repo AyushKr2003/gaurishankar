@@ -3,8 +3,12 @@
 import { Languages, Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
+
+import { useLanguage } from "@/src/i18n/LanguageProvider";
 
 import { HEADER_BRAND } from "./header.constants";
+import { LiveDarshanModal } from "../LiveDarshanModal";
 import { MantraBar } from "./MantraBar";
 
 type MainHeaderProps = {
@@ -13,6 +17,9 @@ type MainHeaderProps = {
 };
 
 export function MainHeader({ isScrolled, onOpenMobileMenu }: MainHeaderProps) {
+  const { language, toggleLanguage } = useLanguage();
+  const [isLiveDarshanOpen, setIsLiveDarshanOpen] = useState(false);
+
   return (
     <div
       className={`border-b border-[var(--color-border)] bg-[var(--color-warm-ivory)] transition-all duration-300 ${
@@ -52,19 +59,22 @@ export function MainHeader({ isScrolled, onOpenMobileMenu }: MainHeaderProps) {
         <div className="relative z-10 hidden min-w-0 items-center justify-end gap-4 self-center lg:flex">
           <button
             type="button"
+            onClick={toggleLanguage}
             className="inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[var(--color-border)] bg-[var(--color-white)] px-4 text-sm font-semibold text-[var(--color-primary-text)] transition hover:border-[var(--color-accent-gold)] hover:text-[var(--color-warm-saffron)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-gold)]"
             aria-label="Switch language"
+            aria-pressed={language === "hi"}
           >
             <Languages aria-hidden="true" size={16} />
-            हिंदी / EN
+            {language === "hi" ? "EN / हिंदी" : "हिंदी / EN"}
           </button>
-          <Link
-            href="/live-darshan"
+          <button
+            type="button"
+            onClick={() => setIsLiveDarshanOpen(true)}
             className="inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[var(--color-warm-saffron)] bg-[var(--color-white)] px-4 text-sm font-semibold text-[var(--color-temple-maroon)] transition hover:border-[var(--color-hover-gold)] hover:text-[var(--color-warm-saffron)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-gold)]"
           >
             <span className="size-2 rounded-full bg-[var(--color-temple-maroon)] shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-temple-maroon)_14%,transparent)]" />
             Live Darshan
-          </Link>
+          </button>
           <Link
             href="/donate"
             className="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--color-warm-saffron)] px-5 text-sm font-semibold text-[var(--color-white)] shadow-[0_14px_30px_color-mix(in_srgb,var(--color-warm-saffron)_26%,transparent)] transition hover:bg-[var(--color-donate-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-temple-maroon)]"
@@ -86,6 +96,10 @@ export function MainHeader({ isScrolled, onOpenMobileMenu }: MainHeaderProps) {
       <div className="mx-auto mt-3 w-full max-w-[1440px] px-4 sm:px-6 lg:hidden">
         <MantraBar />
       </div>
+      <LiveDarshanModal
+        isOpen={isLiveDarshanOpen}
+        onClose={() => setIsLiveDarshanOpen(false)}
+      />
     </div>
   );
 }

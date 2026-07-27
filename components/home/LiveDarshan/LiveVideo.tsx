@@ -9,29 +9,38 @@ import { liveTabs } from "./live-darshan.data";
 
 type LiveVideoProps = {
   activeIndex: number;
+  fullViewEnabled?: boolean;
 };
 
-export function LiveVideo({ activeIndex }: LiveVideoProps) {
+export function LiveVideo({ activeIndex, fullViewEnabled = true }: LiveVideoProps) {
   const [isFullViewOpen, setIsFullViewOpen] = useState(false);
   const activeTab = liveTabs[activeIndex];
 
-  const openFullView = () => setIsFullViewOpen(true);
+  const openFullView = () => {
+    if (fullViewEnabled) {
+      setIsFullViewOpen(true);
+    }
+  };
   const closeFullView = () => setIsFullViewOpen(false);
 
   return (
     <div className="overflow-hidden rounded-[32px] border border-[color-mix(in_srgb,var(--color-accent-gold)_38%,var(--color-border))] bg-[var(--color-warm-ivory)] p-3 shadow-[0_28px_90px_color-mix(in_srgb,var(--color-temple-maroon)_14%,transparent)]">
       <div
-        className="relative aspect-video cursor-zoom-in overflow-hidden rounded-[24px] bg-[var(--color-soft-cream)]"
-        onClick={openFullView}
+        className={`relative aspect-video overflow-hidden rounded-[24px] bg-[var(--color-soft-cream)] ${
+          fullViewEnabled ? "cursor-zoom-in" : ""
+        }`}
+        onClick={fullViewEnabled ? openFullView : undefined}
         onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
+          if (fullViewEnabled && (event.key === "Enter" || event.key === " ")) {
             event.preventDefault();
             openFullView();
           }
         }}
-        role="button"
-        tabIndex={0}
-        aria-label={`Open ${activeTab.title} in full view`}
+        role={fullViewEnabled ? "button" : undefined}
+        tabIndex={fullViewEnabled ? 0 : undefined}
+        aria-label={
+          fullViewEnabled ? `Open ${activeTab.title} in full view` : activeTab.title
+        }
       >
         <AnimatePresence initial={false} mode="wait">
           <motion.div
@@ -67,6 +76,7 @@ export function LiveVideo({ activeIndex }: LiveVideoProps) {
           type="button"
           className="absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[color-mix(in_srgb,var(--color-white)_60%,transparent)] bg-[color-mix(in_srgb,var(--color-warm-ivory)_82%,transparent)] text-[var(--color-temple-maroon)] shadow-[0_22px_60px_color-mix(in_srgb,var(--color-primary-text)_24%,transparent)] backdrop-blur-xl transition hover:scale-105 hover:text-[var(--color-warm-saffron)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-gold)]"
           aria-label={`Open ${activeTab.title} in full view`}
+          hidden={!fullViewEnabled}
           onClick={(event) => {
             event.stopPropagation();
             openFullView();

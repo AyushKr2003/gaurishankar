@@ -1,9 +1,16 @@
-import { MessageCircle } from "lucide-react";
+"use client";
+
+import { MessageCircle, Radio } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
 
 import { themeCssVariables } from "@/src/constants/theme";
 
+import { LiveDarshanModal } from "./LiveDarshanModal";
+
 export function FloatingQuickActions() {
+  const [isLiveDarshanOpen, setIsLiveDarshanOpen] = useState(false);
+
   return (
     <div
       className="pointer-events-none fixed inset-x-0 bottom-6 z-[80] px-4"
@@ -17,6 +24,17 @@ export function FloatingQuickActions() {
       >
         <MessageCircle aria-hidden="true" size={27} />
       </a>
+
+      <button
+        type="button"
+        className="pointer-events-auto absolute right-4 bottom-[106px] inline-flex h-11 w-24 items-center justify-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-accent-gold)_46%,var(--color-border))] bg-[var(--color-temple-maroon)] text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-warm-ivory)] shadow-[0_16px_40px_color-mix(in_srgb,var(--color-temple-maroon)_24%,transparent)] transition hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-gold)] lg:hidden"
+        aria-label="Open Live Darshan"
+        onClick={() => setIsLiveDarshanOpen(true)}
+      >
+        <span className="size-2 rounded-full bg-[var(--color-alert-icon)] shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-alert-icon)_24%,transparent)]" />
+        <Radio aria-hidden="true" size={16} />
+        Live
+      </button>
 
       <button
         type="button"
@@ -61,6 +79,10 @@ export function FloatingQuickActions() {
           50% { transform: scale(1.08); opacity: 0.12; }
         }
       `}</style>
+      <LiveDarshanModal
+        isOpen={isLiveDarshanOpen}
+        onClose={() => setIsLiveDarshanOpen(false)}
+      />
     </div>
   );
 }

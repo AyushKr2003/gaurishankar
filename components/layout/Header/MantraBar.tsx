@@ -1,6 +1,6 @@
 "use client";
 
-import { Mic, Volume2, VolumeX } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import { useRef, useState } from "react";
 
 import { HEADER_ASSETS } from "./header.constants";
@@ -69,13 +69,6 @@ export function MantraBar() {
         aria-pressed={isPlaying}
       >
         {isPlaying ? <Volume2 aria-hidden="true" size={18} /> : <VolumeX aria-hidden="true" size={18} />}
-      </button>
-      <button
-        type="button"
-        className="hidden size-10 shrink-0 place-items-center rounded-full text-[var(--color-warm-saffron)] transition hover:bg-[color-mix(in_srgb,var(--color-warm-saffron)_10%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-gold)] sm:grid"
-        aria-label="Voice search"
-      >
-        <Mic aria-hidden="true" size={18} />
       </button>
       <style>{`
         @keyframes header-mantra {

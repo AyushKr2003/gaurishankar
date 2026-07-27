@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 import { ABOUT_TEMPLE_CONTENT } from "./about.constants";
-import { FloatingInfoCard } from "./FloatingInfoCard";
 
 export function AboutImage() {
   return (
@@ -26,7 +25,6 @@ export function AboutImage() {
         className="absolute inset-0 bg-[linear-gradient(180deg,transparent,color-mix(in_srgb,var(--color-temple-maroon)_18%,transparent))]"
         aria-hidden="true"
       />
-      <FloatingInfoCard />
     </motion.div>
   );
 }

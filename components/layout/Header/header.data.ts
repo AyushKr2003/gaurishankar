@@ -25,7 +25,6 @@ export const navItems: HeaderLink[] = [
   { label: "Guest", href: "/guest" },
   { label: "Priest", href: "/priest" },
   { label: "Information", href: "/information" },
-  { label: "News", href: "/news" },
   { label: "Contact", href: "/contact" },
 ];
 
