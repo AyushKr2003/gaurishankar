@@ -11,6 +11,8 @@ import {
 
 import { themeCssVariables } from "@/src/constants/theme";
 
+import { AuthorizedAccessModal } from "./AuthorizedAccessModal";
+
 const footerLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
@@ -164,23 +166,28 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-[color-mix(in_srgb,var(--color-accent-gold)_28%,transparent)] pt-6 text-xs text-[color-mix(in_srgb,var(--color-white)_64%,transparent)] sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; 2026 Shri GauriShankar Baikunthnath Dham Temple.</p>
-          <Link
-            href="https://filliptechnologies.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 text-[color-mix(in_srgb,var(--color-white)_72%,transparent)] transition hover:text-[var(--color-alert-icon)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-alert-icon)]"
-            aria-label="Designed and developed by Fillip Technologies"
-          >
-            <span>Designed and Developed by</span>
-            <Image
-              src="/images/Fillip-logo-white.webp"
-              alt="Fillip Technologies"
-              width={86}
-              height={24}
-              className="h-5 w-auto object-contain"
-            />
-          </Link>
+          <div>
+            <p>&copy; 2026 Shri GauriShankar Baikunthnath Dham Temple.</p>
+            <AuthorizedAccessModal />
+          </div>
+          <div className="flex flex-col gap-3 sm:items-end">
+            <Link
+              href="https://filliptechnologies.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-2 text-[color-mix(in_srgb,var(--color-white)_72%,transparent)] transition hover:text-[var(--color-alert-icon)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-alert-icon)]"
+              aria-label="Designed and developed by Fillip Technologies"
+            >
+              <span>Designed and Developed by</span>
+              <Image
+                src="/images/Fillip-logo-white.webp"
+                alt="Fillip Technologies"
+                width={86}
+                height={24}
+                className="h-5 w-auto object-contain"
+              />
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

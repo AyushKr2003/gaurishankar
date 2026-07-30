@@ -24,6 +24,8 @@ export const navItems: HeaderLink[] = [
   { label: "Gallery", href: "/gallery" },
   { label: "Guest", href: "/guest" },
   { label: "Priest", href: "/priest" },
+  { label: "Trust Committee", href: "/trust-seva" },
+  { label: "Seva Rates", href: "/seva-rates" },
   { label: "Information", href: "/information" },
   { label: "Contact", href: "/contact" },
 ];

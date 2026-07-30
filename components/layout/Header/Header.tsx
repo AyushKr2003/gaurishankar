@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { themeCssVariables } from "@/src/constants/theme";
+import type { YouTubeDarshanVideo } from "@/src/types/youtube";
 
 import { HEADER_SCROLL_THRESHOLD } from "./header.constants";
 import { MainHeader } from "./MainHeader";
@@ -10,7 +11,11 @@ import { MobileMenu } from "./MobileMenu";
 import { Navbar } from "./Navbar";
 import { TopAlertBar } from "./TopAlertBar";
 
-export function Header() {
+type HeaderProps = {
+  liveDarshanVideo?: YouTubeDarshanVideo | null;
+};
+
+export function Header({ liveDarshanVideo }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -58,6 +63,7 @@ export function Header() {
         <MainHeader
           isScrolled={isScrolled}
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+          liveDarshanVideo={liveDarshanVideo}
         />
         <Navbar isScrolled={isScrolled} />
       </header>

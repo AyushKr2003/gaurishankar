@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { useLanguage } from "@/src/i18n/LanguageProvider";
+import type { YouTubeDarshanVideo } from "@/src/types/youtube";
 
 import { HEADER_BRAND } from "./header.constants";
 import { LiveDarshanModal } from "../LiveDarshanModal";
@@ -14,9 +15,14 @@ import { MantraBar } from "./MantraBar";
 type MainHeaderProps = {
   isScrolled: boolean;
   onOpenMobileMenu: () => void;
+  liveDarshanVideo?: YouTubeDarshanVideo | null;
 };
 
-export function MainHeader({ isScrolled, onOpenMobileMenu }: MainHeaderProps) {
+export function MainHeader({
+  isScrolled,
+  onOpenMobileMenu,
+  liveDarshanVideo,
+}: MainHeaderProps) {
   const { language, toggleLanguage } = useLanguage();
   const [isLiveDarshanOpen, setIsLiveDarshanOpen] = useState(false);
 
@@ -99,6 +105,7 @@ export function MainHeader({ isScrolled, onOpenMobileMenu }: MainHeaderProps) {
       <LiveDarshanModal
         isOpen={isLiveDarshanOpen}
         onClose={() => setIsLiveDarshanOpen(false)}
+        video={liveDarshanVideo}
       />
     </div>
   );

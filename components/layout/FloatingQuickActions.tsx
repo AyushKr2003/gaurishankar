@@ -5,10 +5,15 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { themeCssVariables } from "@/src/constants/theme";
+import type { YouTubeDarshanVideo } from "@/src/types/youtube";
 
 import { LiveDarshanModal } from "./LiveDarshanModal";
 
-export function FloatingQuickActions() {
+type FloatingQuickActionsProps = {
+  liveDarshanVideo?: YouTubeDarshanVideo | null;
+};
+
+export function FloatingQuickActions({ liveDarshanVideo }: FloatingQuickActionsProps) {
   const [isLiveDarshanOpen, setIsLiveDarshanOpen] = useState(false);
 
   return (
@@ -82,6 +87,7 @@ export function FloatingQuickActions() {
       <LiveDarshanModal
         isOpen={isLiveDarshanOpen}
         onClose={() => setIsLiveDarshanOpen(false)}
+        video={liveDarshanVideo}
       />
     </div>
   );

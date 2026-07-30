@@ -3,21 +3,25 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 
 import { themeCssVariables } from "@/src/constants/theme";
-import { LiveVideo } from "@/components/home/LiveDarshan";
+import type { YouTubeDarshanVideo } from "@/src/types/youtube";
+import { LiveVideo } from "@/components/home/LiveDarshan/LiveVideo";
 
 type LiveDarshanModalProps = {
   isOpen: boolean;
   onClose: () => void;
+  video?: YouTubeDarshanVideo | null;
 };
 
-export function LiveDarshanModal({ isOpen, onClose }: LiveDarshanModalProps) {
+export function LiveDarshanModal({ isOpen, onClose, video }: LiveDarshanModalProps) {
   useEffect(() => {
     if (!isOpen) {
       return;
     }
 
+    const previousOverflow = document.body.style.overflow;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
@@ -28,16 +32,16 @@ export function LiveDarshanModal({ isOpen, onClose }: LiveDarshanModalProps) {
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);
 
-  return (
+  const modal = (
     <AnimatePresence>
       {isOpen ? (
         <motion.div
-          className="pointer-events-auto fixed inset-0 z-[130] grid place-items-center overflow-y-auto bg-[color-mix(in_srgb,var(--color-primary-text)_88%,transparent)] p-3 backdrop-blur-md sm:p-6"
+          className="pointer-events-auto fixed inset-0 z-[11000] grid place-items-center overflow-y-auto bg-[color-mix(in_srgb,var(--color-primary-text)_88%,transparent)] p-3 backdrop-blur-md sm:p-6"
           style={themeCssVariables}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -67,11 +71,15 @@ export function LiveDarshanModal({ isOpen, onClose }: LiveDarshanModalProps) {
               >
                 <X aria-hidden="true" size={21} />
               </button>
-              <LiveVideo activeIndex={0} fullViewEnabled={false} />
+              <LiveVideo activeIndex={0} fullViewEnabled={false} video={video} />
             </div>
           </motion.div>
         </motion.div>
       ) : null}
     </AnimatePresence>
   );
+
+  const portalRoot = typeof document === "undefined" ? null : document.body;
+
+  return portalRoot ? createPortal(modal, portalRoot) : modal;
 }
