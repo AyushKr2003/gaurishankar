@@ -12,7 +12,7 @@ import { TimingsSnapshot } from "@/components/home/TimingsSnapshot";
 import { themeCssVariables } from "@/src/constants/theme";
 
 const pageTitle = "शिव आरती";
-const websiteName = "Shri GauriShankar Baikunthnath Dham";
+const websiteName = "Shri GauriShankar Temple";
 
 const aartiText = `ॐ जय शिव ओंकारा, प्रभु जय शिव ओंकारा।
 ब्रह्मा विष्णु सदाशिव, अर्द्धांगी धारा ॥

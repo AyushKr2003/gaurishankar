@@ -50,7 +50,7 @@ export function Footer() {
               <span className="relative grid size-16 place-items-center overflow-hidden rounded-full border border-[color-mix(in_srgb,var(--color-accent-gold)_55%,transparent)] bg-[var(--color-soft-cream)]">
                 <Image
                   src="/images/logo/temple-logo.png"
-                  alt="Shri GauriShankar Baikunthnath Dham Temple logo"
+                  alt="Shri GauriShankar Temple logo"
                   fill
                   sizes="64px"
                   className="object-contain p-1.5"
@@ -58,10 +58,10 @@ export function Footer() {
               </span>
               <span>
                 <span className="block font-[var(--font-noto-devanagari),sans-serif] text-2xl font-semibold leading-tight text-[var(--color-alert-icon)]">
-                  श्री गौरीशंकर बैकुंठनाथ धाम
+                  श्री गौरीशंकर मंदिर
                 </span>
                 <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.18em] text-[color-mix(in_srgb,var(--color-white)_72%,transparent)]">
-                  Shri GauriShankar Baikunthnath Dham
+                  Shri GauriShankar Temple
                 </span>
               </span>
             </Link>
@@ -127,7 +127,7 @@ export function Footer() {
                   aria-hidden="true"
                   size={18}
                 />
-                <span>Shri GauriShankar Baikunthnath Dham Temple</span>
+                <span>Shri GauriShankar Temple</span>
               </li>
               <li className="flex gap-3">
                 <Clock
@@ -167,7 +167,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-[color-mix(in_srgb,var(--color-accent-gold)_28%,transparent)] pt-6 text-xs text-[color-mix(in_srgb,var(--color-white)_64%,transparent)] sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p>&copy; 2026 Shri GauriShankar Baikunthnath Dham Temple.</p>
+            <p>&copy; 2026 Shri GauriShankar Temple.</p>
             <AuthorizedAccessModal />
           </div>
           <div className="flex flex-col gap-3 sm:items-end">

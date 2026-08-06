@@ -5,8 +5,8 @@ export const HEADER_SCROLL_THRESHOLD = 24;
 export const HEADER_COLORS = masterColors;
 
 export const HEADER_BRAND = {
-  nameHindi: "श्री गौरीशंकर बैकुंठनाथ धाम",
-  subtitleEnglish: "Shri GauriShankar Baikunthnath Dham",
+  nameHindi: "श्री गौरीशंकर मंदिर",
+  subtitleEnglish: "Shri GauriShankar Temple",
   logoSrc: "/images/logo/temple-logo.png",
 } as const;
 

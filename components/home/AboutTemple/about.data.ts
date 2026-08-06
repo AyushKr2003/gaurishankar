@@ -19,7 +19,7 @@ export const floatingInfoItems: AboutInfoItem[] = [
   },
   {
     label: "Location",
-    value: "Shri GauriShankar Baikunthnath Dham",
+    value: "Shri GauriShankar Temple",
     icon: MapPin,
   },
   {

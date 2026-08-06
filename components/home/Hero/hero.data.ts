@@ -4,11 +4,11 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "devi-darshan",
     imageSrc: "/images/homepage/hero-new-1.png",
-    alt: "Decorated deity darshan at Shri GauriShankar Baikunthnath Dham",
+    alt: "Decorated deity darshan at Shri GauriShankar Temple",
   },
   {
     id: "gaurishankar-dham",
     imageSrc: "/images/homepage/hero-new-3.png",
-    alt: "Shri GauriShankar Baikunthnath Dham shrine darshan",
+    alt: "Shri GauriShankar Temple shrine darshan",
   },
 ];

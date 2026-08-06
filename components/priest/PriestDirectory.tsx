@@ -26,7 +26,7 @@ export function PriestDirectory() {
             Our Priests
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-[var(--color-secondary-text)] sm:text-lg">
-            Meet the priests serving Shri GauriShankar Baikunthnath Dham with
+            Meet the priests serving Shri GauriShankar Temple with
             daily puja, aarti, sankalp, seva, and devotee guidance.
           </p>
         </div>

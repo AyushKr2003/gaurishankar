@@ -11,10 +11,47 @@ import { GalleryMosaic } from "./GalleryMosaic";
 
 type GalleryProps = {
   showAll?: boolean;
+  currentPage?: number;
 };
 
-export function Gallery({ showAll = false }: GalleryProps) {
-  const visibleImages = showAll ? galleryImages : galleryImages.slice(0, 8);
+const HOME_GALLERY_LIMIT = 8;
+const GALLERY_PAGE_SIZE = 9;
+const PAGINATION_WINDOW = 1;
+
+function getLatestImages() {
+  return [...galleryImages].sort(
+    (firstImage, secondImage) =>
+      new Date(secondImage.uploadedAt).getTime() -
+      new Date(firstImage.uploadedAt).getTime(),
+  );
+}
+
+function getPaginationItems(activePage: number, totalPages: number) {
+  const pages = new Set([1, totalPages]);
+
+  for (
+    let pageNumber = activePage - PAGINATION_WINDOW;
+    pageNumber <= activePage + PAGINATION_WINDOW;
+    pageNumber += 1
+  ) {
+    if (pageNumber >= 1 && pageNumber <= totalPages) {
+      pages.add(pageNumber);
+    }
+  }
+
+  return [...pages].sort((firstPage, secondPage) => firstPage - secondPage);
+}
+
+export function Gallery({ showAll = false, currentPage = 1 }: GalleryProps) {
+  const latestImages = getLatestImages();
+  const totalPages = Math.max(1, Math.ceil(latestImages.length / GALLERY_PAGE_SIZE));
+  const activePage = Math.min(Math.max(currentPage, 1), totalPages);
+  const startIndex = (activePage - 1) * GALLERY_PAGE_SIZE;
+  const visibleImages = showAll
+    ? latestImages.slice(startIndex, startIndex + GALLERY_PAGE_SIZE)
+    : latestImages.slice(0, HOME_GALLERY_LIMIT);
+  const hasPagination = showAll && totalPages > 1;
+  const paginationItems = getPaginationItems(activePage, totalPages);
 
   return (
     <section
@@ -49,6 +86,64 @@ export function Gallery({ showAll = false }: GalleryProps) {
         </motion.div>
 
         <GalleryMosaic images={visibleImages} />
+
+        {hasPagination ? (
+          <nav
+            className="mt-10 flex flex-wrap items-center justify-center gap-3"
+            aria-label="Gallery pagination"
+          >
+            <Link
+              href={`/gallery?page=${Math.max(activePage - 1, 1)}`}
+              aria-disabled={activePage === 1}
+              className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-bold uppercase tracking-[0.12em] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-gold)] ${
+                activePage === 1
+                  ? "pointer-events-none border-[var(--color-border)] text-[var(--color-secondary-text)] opacity-60"
+                  : "border-[var(--color-temple-maroon)] text-[var(--color-temple-maroon)] hover:bg-[var(--color-temple-maroon)] hover:text-[var(--color-white)]"
+              }`}
+            >
+              Prev
+            </Link>
+
+            {paginationItems.map((pageNumber, index) => {
+              const isActive = pageNumber === activePage;
+              const previousPage = paginationItems[index - 1];
+              const hasGap = previousPage ? pageNumber - previousPage > 1 : false;
+
+              return (
+                <span key={pageNumber} className="inline-flex items-center gap-3">
+                  {hasGap ? (
+                    <span className="text-sm font-bold text-[var(--color-secondary-text)]">
+                      ...
+                    </span>
+                  ) : null}
+                  <Link
+                    href={`/gallery?page=${pageNumber}`}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-gold)] ${
+                      isActive
+                        ? "border-[var(--color-temple-maroon)] bg-[var(--color-temple-maroon)] text-[var(--color-white)]"
+                        : "border-[var(--color-border)] text-[var(--color-temple-name)] hover:border-[var(--color-temple-maroon)] hover:text-[var(--color-temple-maroon)]"
+                    }`}
+                  >
+                    {pageNumber}
+                  </Link>
+                </span>
+              );
+            })}
+
+            <Link
+              href={`/gallery?page=${Math.min(activePage + 1, totalPages)}`}
+              aria-disabled={activePage === totalPages}
+              className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-bold uppercase tracking-[0.12em] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-gold)] ${
+                activePage === totalPages
+                  ? "pointer-events-none border-[var(--color-border)] text-[var(--color-secondary-text)] opacity-60"
+                  : "border-[var(--color-temple-maroon)] text-[var(--color-temple-maroon)] hover:bg-[var(--color-temple-maroon)] hover:text-[var(--color-white)]"
+              }`}
+            >
+              Next
+            </Link>
+          </nav>
+        ) : null}
 
         {!showAll ? (
           <div className="mt-10 flex justify-center">

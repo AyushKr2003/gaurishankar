@@ -4,6 +4,6 @@ export const LIVE_DARSHAN_CONTENT = {
   headingSuffix: "From",
   headingHighlight: "Anywhere.",
   subtitle:
-    "Watch the sacred rituals and daily aartis of Shri GauriShankar Baikunthnath Dham live from anywhere in the world.",
+    "Watch the sacred rituals and daily aartis of Shri GauriShankar Temple live from anywhere in the world.",
 } as const;
 

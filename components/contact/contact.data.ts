@@ -2,8 +2,7 @@ import { Clapperboard, Globe, Mail, MapPin, Phone, Share2 } from "lucide-react";
 
 import type { ContactDetail, SocialLink } from "./contact.types";
 
-export const templeAddress =
-  "Shri GauriShankar Baikunthnath Dham, Temple Campus";
+export const templeAddress = "Shri GauriShankar Temple Campus";
 
 export const contactDetails: ContactDetail[] = [
   {
@@ -21,7 +20,7 @@ export const contactDetails: ContactDetail[] = [
   {
     label: "Temple Address",
     value: templeAddress,
-    href: "https://www.google.com/maps/search/?api=1&query=Shri%20GauriShankar%20Baikunthnath%20Dham",
+    href: "https://www.google.com/maps/search/?api=1&query=Shri%20GauriShankar%20Temple",
     icon: MapPin,
   },
 ];
@@ -45,4 +44,4 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const googleMapEmbedSrc =
-  "https://www.google.com/maps?q=Shri%20GauriShankar%20Baikunthnath%20Dham&output=embed";
+  "https://www.google.com/maps?q=Shri%20GauriShankar%20Temple&output=embed";

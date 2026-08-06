@@ -36,12 +36,12 @@ export function MainHeader({
         <Link
           href="/"
           className="flex min-w-0 items-center gap-3 self-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-gold)] xl:max-w-[340px]"
-          aria-label="Shri GauriShankar Baikunthnath Dham Temple home"
+          aria-label="Shri GauriShankar Temple home"
         >
           <span className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border border-[color-mix(in_srgb,var(--color-accent-gold)_42%,transparent)] bg-[var(--color-soft-cream)] shadow-[0_12px_26px_color-mix(in_srgb,var(--color-temple-maroon)_12%,transparent)] lg:size-14">
             <Image
               src={HEADER_BRAND.logoSrc}
-              alt="Shri GauriShankar Baikunthnath Dham Temple logo"
+              alt="Shri GauriShankar Temple logo"
               fill
               priority
               sizes="56px"

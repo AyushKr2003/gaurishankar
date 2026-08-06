@@ -9,7 +9,7 @@ export function Hero() {
     <section
       className="relative min-h-screen overflow-hidden bg-[var(--color-soft-cream)]"
       style={themeCssVariables}
-      aria-label="Shri GauriShankar Baikunthnath Dham Temple hero"
+      aria-label="Shri GauriShankar Temple hero"
     >
       <HeroSlider />
       <HeroOverlay />

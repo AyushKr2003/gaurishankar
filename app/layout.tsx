@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shri GauriShankar Baikunthnath Dham",
+  title: "Shri GauriShankar Temple",
   description:
-    "Official website of Shri GauriShankar Baikunthnath Dham for darshan, aarti, seva, gallery, and temple updates.",
+    "Official website of Shri GauriShankar Temple for darshan, aarti, seva, gallery, and temple updates.",
 };
 
 export default function RootLayout({

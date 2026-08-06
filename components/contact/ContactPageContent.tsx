@@ -26,7 +26,7 @@ export function ContactPageContent() {
             Contact
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-[var(--color-secondary-text)] sm:text-lg">
-            Reach Shri GauriShankar Baikunthnath Dham for darshan, seva,
+            Reach Shri GauriShankar Temple for darshan, seva,
             temple information, and devotee support.
           </p>
         </div>
@@ -104,7 +104,7 @@ export function ContactPageContent() {
             <iframe
               className="h-full min-h-[460px] w-full"
               src={googleMapEmbedSrc}
-              title="Google Map - Shri GauriShankar Baikunthnath Dham"
+              title="Google Map - Shri GauriShankar Temple"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
