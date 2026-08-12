@@ -1,11 +1,12 @@
 "use client";
 
-import { authService } from "@/src/services/auth.service";
+import { authService } from "@/src/services";
 import { getApiErrorMessage } from "@/src/utils/apiError";
 import { AnimatePresence, motion } from "framer-motion";
 import { Lock, LockKeyhole, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
 
 import { themeCssVariables } from "@/src/constants/theme";
 import type { AuthStep, LoginFormValues } from "@/src/types/auth";
@@ -16,12 +17,22 @@ import { OtpForm } from "./OtpForm";
 
 
 export function AuthorizedAccessModal() {
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState<AuthStep>("login");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [otpEmail, setOtpEmail] = useState("");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("login") === "required") {
+        setIsOpen(true);
+      }
+    }
+  }, []);
 
   const resetAuthState = useCallback(() => {
     setStep("login");
@@ -85,11 +96,10 @@ export function AuthorizedAccessModal() {
 
   const handleSuccessfulLogin = () => {
     closeModal();
-
-    // Dashboard baad me banega.
-    // Yahin future me router.push("/admin/dashboard") karenge.
-
-    console.log("Login Successful");
+    if (typeof window !== "undefined") {
+      localStorage.setItem("admin_auth", "true");
+    }
+    router.push("/dashboard");
   };
 
   const handleBackToLogin = () => {

@@ -97,6 +97,7 @@ export function GalleryMosaic({ images }: GalleryMosaicProps) {
                 src={item.image}
                 alt={item.alt}
                 fill
+                unoptimized
                 sizes={
                   item.featured
                     ? "(min-width: 1024px) 50vw, 100vw"
@@ -173,6 +174,7 @@ export function GalleryMosaic({ images }: GalleryMosaicProps) {
                 src={selectedImage.image}
                 alt={selectedImage.alt}
                 fill
+                unoptimized
                 sizes="94vw"
                 className="object-contain"
                 priority

@@ -5,6 +5,7 @@ import {
   Image as ImageIcon,
   IndianRupee,
   ScrollText,
+  Sparkles,
   Users,
   Video,
 } from "lucide-react";
@@ -19,6 +20,7 @@ import type {
 
 export const dashboardNavItems: DashboardNavItem[] = [
   { label: "Overview", icon: ScrollText, isActive: true },
+  { label: "Shringar", icon: Sparkles },
   { label: "Darshan", icon: Video },
   { label: "Seva", icon: HandHeart },
   { label: "Donations", icon: IndianRupee },

@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Download, Minus, Plus, Printer } from "lucide-react";
-import { type ButtonHTMLAttributes, useCallback, useState } from "react";
+import { Download, Minus, Plus, Printer, Sparkles } from "lucide-react";
+import { type ButtonHTMLAttributes, useCallback, useEffect, useState } from "react";
 
 import {
   panchangSlides,
@@ -10,6 +10,9 @@ import {
 } from "@/components/home/UpcomingEvents";
 import { TimingsSnapshot } from "@/components/home/TimingsSnapshot";
 import { themeCssVariables } from "@/src/constants/theme";
+import { shringarService } from "@/src/services/shringar/shringar.service";
+import type { ShringarItem } from "@/src/types/shringar.types";
+import { resolveImageUrl } from "@/src/utils/imageUrl";
 
 const pageTitle = "शिव आरती";
 const websiteName = "Shri GauriShankar Temple";
@@ -335,6 +338,21 @@ export default function AartiPujaPage() {
   const [status, setStatus] = useState("Manuscript ready");
   const [panchangIndex, setPanchangIndex] = useState(0);
   const [panchangDirection, setPanchangDirection] = useState(1);
+  const [shringar, setShringar] = useState<ShringarItem | null>(null);
+
+  useEffect(() => {
+    async function loadLiveShringar() {
+      try {
+        const item = await shringarService.getShringar();
+        if (item) {
+          setShringar(item);
+        }
+      } catch (err) {
+        console.warn("Could not load live Shringar for Aarti Puja page", err);
+      }
+    }
+    loadLiveShringar();
+  }, []);
 
   const movePanchangToIndex = useCallback(
     (index: number) => {
@@ -569,9 +587,10 @@ export default function AartiPujaPage() {
 
           <div className="relative min-h-[420px] overflow-hidden border border-[color-mix(in_srgb,var(--color-accent-gold)_46%,var(--color-border))] bg-[var(--color-warm-ivory)] shadow-[0_28px_80px_color-mix(in_srgb,var(--color-temple-maroon)_16%,transparent)] sm:min-h-[540px]">
             <Image
-              src="/images/shiv.jpg"
+              src={resolveImageUrl(shringar?.url_path || "/images/shiv.jpg")}
               alt="Aaj Ka Shringar of Lord Bholenath"
               fill
+              unoptimized
               sizes="(min-width: 1024px) 52vw, 100vw"
               className="object-cover"
             />

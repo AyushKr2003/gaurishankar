@@ -1,13 +1,18 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
 import { themeCssVariables } from "@/src/constants/theme";
+import { galleryService } from "@/src/services/gallery/gallery.service";
+
+import { resolveImageUrl } from "@/src/utils/imageUrl";
 
 import { GALLERY_CONTENT } from "./gallery.constants";
-import { galleryImages } from "./gallery.data";
+import { galleryImages as defaultGalleryImages } from "./gallery.data";
 import { GalleryMosaic } from "./GalleryMosaic";
+import type { GalleryImage as ComponentGalleryImage } from "./gallery.types";
 
 type GalleryProps = {
   showAll?: boolean;
@@ -17,14 +22,6 @@ type GalleryProps = {
 const HOME_GALLERY_LIMIT = 8;
 const GALLERY_PAGE_SIZE = 9;
 const PAGINATION_WINDOW = 1;
-
-function getLatestImages() {
-  return [...galleryImages].sort(
-    (firstImage, secondImage) =>
-      new Date(secondImage.uploadedAt).getTime() -
-      new Date(firstImage.uploadedAt).getTime(),
-  );
-}
 
 function getPaginationItems(activePage: number, totalPages: number) {
   const pages = new Set([1, totalPages]);
@@ -43,13 +40,42 @@ function getPaginationItems(activePage: number, totalPages: number) {
 }
 
 export function Gallery({ showAll = false, currentPage = 1 }: GalleryProps) {
-  const latestImages = getLatestImages();
-  const totalPages = Math.max(1, Math.ceil(latestImages.length / GALLERY_PAGE_SIZE));
+  const [allImages, setAllImages] = useState<ComponentGalleryImage[]>(defaultGalleryImages);
+
+  useEffect(() => {
+    async function loadLiveApiGallery() {
+      try {
+        const apiImages = await galleryService.getGalleryImages();
+        if (apiImages && apiImages.length > 0) {
+          const mapped: ComponentGalleryImage[] = apiImages.map((item, index) => {
+            const rawPath = item.url_path || item.imageUrl || (item as unknown as { url?: string; image?: string; path?: string; filepath?: string }).url || (item as unknown as { image?: string }).image || (item as unknown as { path?: string }).path || (item as unknown as { filepath?: string }).filepath;
+
+            return {
+              id: item._id || item.id || `api-gal-${index}`,
+              image: resolveImageUrl(rawPath),
+              alt: item.title || "Shri GauriShankar Temple Gallery Photo",
+              uploadedAt: item.createdAt || new Date().toISOString(),
+              featured: index === 0,
+            };
+          });
+
+          // Merge API images on top of default static assets
+          setAllImages([...mapped, ...defaultGalleryImages]);
+        }
+      } catch (err) {
+        console.warn("Using default gallery images", err);
+      }
+    }
+
+    loadLiveApiGallery();
+  }, []);
+
+  const totalPages = Math.max(1, Math.ceil(allImages.length / GALLERY_PAGE_SIZE));
   const activePage = Math.min(Math.max(currentPage, 1), totalPages);
   const startIndex = (activePage - 1) * GALLERY_PAGE_SIZE;
   const visibleImages = showAll
-    ? latestImages.slice(startIndex, startIndex + GALLERY_PAGE_SIZE)
-    : latestImages.slice(0, HOME_GALLERY_LIMIT);
+    ? allImages.slice(startIndex, startIndex + GALLERY_PAGE_SIZE)
+    : allImages.slice(0, HOME_GALLERY_LIMIT);
   const hasPagination = showAll && totalPages > 1;
   const paginationItems = getPaginationItems(activePage, totalPages);
 
