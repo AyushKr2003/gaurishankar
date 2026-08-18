@@ -25,7 +25,13 @@ export function LiveVideo({
   const usesYouTubeData = video !== undefined;
   const hasYouTubeVideo = Boolean(video?.embedUrl);
   const canOpenFullView = fullViewEnabled && !usesYouTubeData;
-  const badgeLabel = video ? (video.isLive ? "Live Now" : "Latest Video") : "Live";
+  const badgeLabel = video
+    ? video.source === "local"
+      ? "Darshan Video"
+      : video.isLive
+        ? "Live Now"
+        : "Latest Video"
+    : "Live";
 
   const openFullView = () => {
     if (canOpenFullView) {
@@ -64,7 +70,18 @@ export function LiveVideo({
             exit={{ opacity: 0, scale: 1.01 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
           >
-            {video ? (
+            {video?.source === "local" && video.videoSrc ? (
+              <video
+                src={video.videoSrc}
+                title={video.title}
+                className="size-full object-cover"
+                controls
+                autoPlay
+                muted
+                loop
+                playsInline
+              />
+            ) : video ? (
               <iframe
                 src={video.embedUrl}
                 title={video.title}
