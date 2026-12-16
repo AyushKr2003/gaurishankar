@@ -10,7 +10,7 @@ import {
 import type { AlertItem, HeaderLink, ServiceItem } from "./header.types";
 
 export const alertItems: AlertItem[] = [
-  { eyebrow: "TEMPLE UPDATES", label: "Panchang updates", href: "/panchang" },
+  { eyebrow: "TEMPLE UPDATES", label: "Panchang updates", href: "/aarti-puja" },
   { label: "Temple Open: 5:00 AM - 9:00 PM", href: "/darshan" },
   { label: "Festival announcements", href: "/festivals" },
   { label: "Puja and seva information", href: "/services/puja-booking" },
