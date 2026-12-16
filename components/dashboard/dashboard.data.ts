@@ -1,13 +1,13 @@
 import {
-  Bell,
+  // Bell, // used by hidden Notices items
   CalendarDays,
   HandHeart,
   Image as ImageIcon,
-  IndianRupee,
+  // IndianRupee, // used by hidden Donation items
   ScrollText,
   Sparkles,
   Users,
-  Video,
+  // Video, // used by hidden Darshan item
 } from "lucide-react";
 
 import type {
@@ -21,11 +21,12 @@ import type {
 export const dashboardNavItems: DashboardNavItem[] = [
   { label: "Overview", icon: ScrollText, isActive: true },
   { label: "Shringar", icon: Sparkles },
-  { label: "Darshan", icon: Video },
-  { label: "Seva", icon: HandHeart },
-  { label: "Donations", icon: IndianRupee },
+  // { label: "Darshan", icon: Video }, // hidden for now
+  // { label: "Seva", icon: HandHeart }, // hidden for now
+  { label: "Events", icon: CalendarDays },
+  // { label: "Donations", icon: IndianRupee }, // hidden for now
   { label: "Gallery", icon: ImageIcon },
-  { label: "Notices", icon: Bell },
+  // { label: "Notices", icon: Bell }, // hidden for now
 ];
 
 export const dashboardMetrics: DashboardMetric[] = [
@@ -43,13 +44,14 @@ export const dashboardMetrics: DashboardMetric[] = [
     trend: "8 urgent",
     icon: HandHeart,
   },
-  {
-    label: "Donation Receipts",
-    value: "₹84,500",
-    detail: "Recorded this week",
-    trend: "+18%",
-    icon: IndianRupee,
-  },
+  // Donation Receipts hidden for now
+  // {
+    // label: "Donation Receipts",
+    // value: "₹84,500",
+    // detail: "Recorded this week",
+    // trend: "+18%",
+    // icon: IndianRupee,
+  // },
   {
     label: "Upcoming Events",
     value: "7",
@@ -60,7 +62,8 @@ export const dashboardMetrics: DashboardMetric[] = [
 ];
 
 export const dashboardActions: DashboardAction[] = [
-  { label: "Add Notice", icon: Bell },
+  // { label: "Add Notice", icon: Bell }, // hidden for now
+  { label: "Manage Events", icon: CalendarDays },
   { label: "Update Aarti Time", icon: CalendarDays },
   { label: "Upload Gallery", icon: ImageIcon },
   { label: "Review Seva", icon: ScrollText },
@@ -77,11 +80,12 @@ export const recentActivities: RecentActivity[] = [
     meta: "9 images · Homepage gallery",
     status: "Published",
   },
-  {
-    title: "Donation receipt generated",
-    meta: "Receipt #GS-2048 · ₹5,100",
-    status: "Done",
-  },
+  // Donation receipt activity hidden for now
+  // {
+    // title: "Donation receipt generated",
+    // meta: "Receipt #GS-2048 · ₹5,100",
+    // status: "Done",
+  // },
   {
     title: "Evening aarti stream checked",
     meta: "Live Darshan · YouTube feed",

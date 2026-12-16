@@ -81,12 +81,14 @@ export function MainHeader({
             <span className="size-2 rounded-full bg-[var(--color-temple-maroon)] shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-temple-maroon)_14%,transparent)]" />
             Live Darshan
           </button>
+          {/* Donate button hidden for now
           <Link
             href="/donate"
             className="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--color-warm-saffron)] px-5 text-sm font-semibold text-[var(--color-white)] shadow-[0_14px_30px_color-mix(in_srgb,var(--color-warm-saffron)_26%,transparent)] transition hover:bg-[var(--color-donate-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-temple-maroon)]"
           >
             Donate
           </Link>
+          */}
         </div>
 
         <button

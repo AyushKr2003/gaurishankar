@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Clock,
-  HeartHandshake,
+  // HeartHandshake, // used by hidden Donate button
   Mail,
   MapPin,
   Phone,
@@ -21,12 +21,13 @@ const footerLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-const sevaLinks = [
-  { label: "Puja Booking", href: "/puja-booking" },
-  { label: "Donation", href: "/donation" },
-  { label: "Prasad", href: "/prasad" },
-  { label: "Volunteer", href: "/volunteer" },
-];
+// Seva links hidden for now: these pages do not exist yet
+// const sevaLinks = [
+//   { label: "Puja Booking", href: "/puja-booking" },
+//   // { label: "Donation", href: "/donation" }, // hidden for now
+//   { label: "Prasad", href: "/prasad" },
+//   { label: "Volunteer", href: "/volunteer" },
+// ];
 
 export function Footer() {
   return (
@@ -44,7 +45,7 @@ export function Footer() {
       />
 
       <div className="relative mx-auto w-full max-w-[1440px] px-6 py-12 sm:px-8 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-[1.35fr_0.75fr_0.75fr_1fr]">
+        <div className="grid gap-10 lg:grid-cols-[1.35fr_0.75fr_1fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-4">
               <span className="relative grid size-16 place-items-center overflow-hidden rounded-full border border-[color-mix(in_srgb,var(--color-accent-gold)_55%,transparent)] bg-[var(--color-soft-cream)]">
@@ -98,6 +99,7 @@ export function Footer() {
             </ul>
           </nav>
 
+          {/* Seva column hidden for now: these pages do not exist yet
           <nav aria-label="Temple services">
             <h2 className="font-[var(--font-cormorant),serif] text-xl font-semibold text-[var(--color-alert-icon)]">
               Seva
@@ -115,6 +117,7 @@ export function Footer() {
               ))}
             </ul>
           </nav>
+          */}
 
           <div>
             <h2 className="font-[var(--font-cormorant),serif] text-xl font-semibold text-[var(--color-alert-icon)]">
@@ -155,6 +158,7 @@ export function Footer() {
               </li>
             </ul>
 
+            {/* Donate button hidden for now
             <Link
               href="/donation"
               className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--color-warm-saffron)] px-5 py-3 text-sm font-bold text-[var(--color-white)] shadow-[0_12px_28px_color-mix(in_srgb,var(--color-warm-saffron)_30%,transparent)] transition hover:bg-[var(--color-donate-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-alert-icon)]"
@@ -162,6 +166,7 @@ export function Footer() {
               <HeartHandshake aria-hidden="true" size={18} />
               Donate Online
             </Link>
+            */}
           </div>
         </div>
 

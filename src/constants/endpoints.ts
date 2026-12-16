@@ -14,4 +14,11 @@ export const ENDPOINTS = {
     GET: "/data/shringar",
     UPLOAD: "/data/shringar",
   },
+  EVENTS: {
+    GET_PUBLISHED: "/events",
+    GET_ALL: "/events/all",
+    CREATE: "/events",
+    UPDATE: (id: string) => `/events/${id}`,
+    DELETE: (id: string) => `/events/${id}`,
+  },
 } as const;

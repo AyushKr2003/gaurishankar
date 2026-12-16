@@ -3,10 +3,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { upcomingEvents } from "./upcoming-events.data";
 import { EventCard } from "./EventCard";
+import type { TempleEvent } from "./upcoming-events.types";
 
 type EventsCarouselProps = {
+  events: TempleEvent[];
   currentIndex: number;
   direction: number;
   onChange: (index: number) => void;
@@ -15,17 +16,19 @@ type EventsCarouselProps = {
 };
 
 export function EventsCarousel({
+  events,
   currentIndex,
   direction,
   onChange,
   onMove,
   onPauseChange,
 }: EventsCarouselProps) {
-  const visibleEvents = [0, 1, 2].map((offset) => {
-    const eventIndex = (currentIndex + offset) % upcomingEvents.length;
+  // Show up to three cards, without repeating an event when there are fewer than three.
+  const visibleEvents = [0, 1, 2].slice(0, Math.min(3, events.length)).map((offset) => {
+    const eventIndex = (currentIndex + offset) % events.length;
 
     return {
-      event: upcomingEvents[eventIndex],
+      event: events[eventIndex],
       eventIndex,
     };
   });
@@ -38,10 +41,10 @@ export function EventsCarousel({
     >
       <div className="mb-5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          {upcomingEvents.map((event, index) => (
+          {events.map((event, index) => (
             <button
               type="button"
-              key={event.title}
+              key={`${event.title}-${index}`}
               onClick={() => onChange(index)}
               className={`h-2 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-gold)] ${
                 index === currentIndex

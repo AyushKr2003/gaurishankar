@@ -4,16 +4,44 @@ import { motion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 
 import { themeCssVariables } from "@/src/constants/theme";
+import { eventsService } from "@/src/services/events/events.service";
 
 import { EventsCarousel } from "./EventsCarousel";
 import { StickyPanchang } from "./StickyPanchang";
 import { UPCOMING_EVENTS_CONTENT } from "./upcoming-events.constants";
-import { upcomingEvents } from "./upcoming-events.data";
+import { panchangSlides as defaultPanchangSlides, upcomingEvents as defaultEvents } from "./upcoming-events.data";
+import { toPanchangSlide, toTempleEvent } from "./upcoming-events.mapper";
+import type { PanchangSlide, TempleEvent } from "./upcoming-events.types";
 
 export function UpcomingEvents() {
+  // Start with the built-in festivals; replace them with the ones managed from the dashboard once loaded.
+  const [events, setEvents] = useState<TempleEvent[]>(defaultEvents);
+  const [slides, setSlides] = useState<PanchangSlide[]>(defaultPanchangSlides);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
+
+  const eventCount = events.length;
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    eventsService
+      .getPublishedEvents()
+      .then((records) => {
+        if (isCancelled || records.length === 0) return;
+        setEvents(records.map(toTempleEvent));
+        setSlides(records.map(toPanchangSlide));
+        setCurrentIndex(0);
+      })
+      .catch((err) => {
+        console.warn("Could not load events from the server, showing default festivals", err);
+      });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
 
   const moveToIndex = useCallback((index: number) => {
     setDirection(index >= currentIndex ? 1 : -1);
@@ -26,19 +54,19 @@ export function UpcomingEvents() {
       const nextIndex = current + nextDirection;
 
       if (nextIndex < 0) {
-        return upcomingEvents.length - 1;
+        return eventCount - 1;
       }
 
-      if (nextIndex >= upcomingEvents.length) {
+      if (nextIndex >= eventCount) {
         return 0;
       }
 
       return nextIndex;
     });
-  }, []);
+  }, [eventCount]);
 
   useEffect(() => {
-    if (isPaused) {
+    if (isPaused || eventCount < 2) {
       return;
     }
 
@@ -47,7 +75,7 @@ export function UpcomingEvents() {
     }, 5000);
 
     return () => window.clearInterval(intervalId);
-  }, [isPaused, moveByDirection]);
+  }, [isPaused, moveByDirection, eventCount]);
 
   return (
     <section
@@ -76,6 +104,7 @@ export function UpcomingEvents() {
           </motion.div>
 
           <EventsCarousel
+            events={events}
             currentIndex={currentIndex}
             direction={direction}
             onChange={moveToIndex}
@@ -84,6 +113,7 @@ export function UpcomingEvents() {
           />
         </div>
         <StickyPanchang
+          slides={slides}
           currentIndex={currentIndex}
           direction={direction}
           onChange={moveToIndex}

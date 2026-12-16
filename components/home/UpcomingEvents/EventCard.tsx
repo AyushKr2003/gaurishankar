@@ -47,12 +47,14 @@ export function EventCard({ event, isActive = false }: EventCardProps) {
           Join devotees for a graceful temple experience with darshan, puja
           preparations, bhajan, prasad, and a calm space for family prayers.
         </p>
-        <Link
-          href={event.href}
-          className="mt-auto inline-flex pt-5 text-sm font-semibold text-[var(--color-temple-maroon)] transition hover:text-[var(--color-hover-gold)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-gold)]"
-        >
-          Read More
-        </Link>
+        {event.href ? (
+          <Link
+            href={event.href}
+            className="mt-auto inline-flex pt-5 text-sm font-semibold text-[var(--color-temple-maroon)] transition hover:text-[var(--color-hover-gold)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-gold)]"
+          >
+            Read More
+          </Link>
+        ) : null}
       </div>
     </motion.article>
   );

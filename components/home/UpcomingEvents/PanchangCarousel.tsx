@@ -3,9 +3,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { panchangSlides } from "./upcoming-events.data";
+import { panchangSlides as defaultPanchangSlides } from "./upcoming-events.data";
+import type { PanchangSlide } from "./upcoming-events.types";
 
 type PanchangCarouselProps = {
+  slides?: PanchangSlide[];
   currentIndex: number;
   direction: number;
   onChange: (index: number) => void;
@@ -13,12 +15,17 @@ type PanchangCarouselProps = {
 };
 
 export function PanchangCarousel({
+  slides = defaultPanchangSlides,
   currentIndex,
   direction,
   onChange,
   onMove,
 }: PanchangCarouselProps) {
-  const slide = panchangSlides[currentIndex];
+  const slide = slides[currentIndex] ?? slides[0];
+
+  if (!slide) {
+    return null;
+  }
 
   return (
     <div className="flex h-full w-full flex-col" aria-label="Panchang carousel">
@@ -95,7 +102,7 @@ export function PanchangCarousel({
           <ChevronLeft aria-hidden="true" size={18} />
         </button>
         <div className="flex items-center gap-2">
-          {panchangSlides.map((item, index) => (
+          {slides.map((item, index) => (
             <button
               type="button"
               key={item.label}
